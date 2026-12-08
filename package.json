@@ -1,0 +1,16 @@
+{
+  "name": "rspack-rollup-lazy-init-tree-shaking-repro",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "repro": "node repro.mjs"
+  },
+  "devDependencies": {
+    "@rspack/core": "2.3.7",
+    "rollup": "4.70.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}
