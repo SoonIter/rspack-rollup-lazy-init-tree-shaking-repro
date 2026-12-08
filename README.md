@@ -1,6 +1,6 @@
 # Tree shaking an unused lazy initializer
 
-Follow-up to [Rspack #8487](https://github.com/web-infra-dev/rspack/issues/8487). `input.js` is a one-file stand-in for the `__esm(...)` lazy initializer used by the original dependency. It does not contain any third-party assets.
+Follow-up to [Rspack #17160](https://github.com/web-infra-dev/rspack/issues/17160) and [#8487](https://github.com/web-infra-dev/rspack/issues/8487). `input.js` uses a simplified version of the original dependency's `__esm(...)` helper. It does not contain any third-party assets.
 
 ```sh
 npm ci
@@ -13,6 +13,6 @@ Requires Node.js 22.12 or newer. The script writes the bundles to `dist/`, verif
 | --- | ---: | ---: | --- |
 | Rspack 2.3.7, production defaults | 97 | 104 | Yes |
 | Rollup 4.70.0, no minifier | 29 | 49 | No |
-| Rollup 4.70.0, `treeshake: false`, no minifier | 278 | 189 | Yes |
+| Rollup 4.70.0, `treeshake: false`, no minifier | 280 | 190 | Yes |
 
 Both optimized outputs drop the call to the offline initializer. Rollup also drops the object passed to the initializer factory, including its unused method body. The difference is visible without a minifier on the Rollup side.

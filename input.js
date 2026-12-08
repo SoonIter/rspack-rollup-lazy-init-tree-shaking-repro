@@ -1,6 +1,6 @@
-const lazy = (initializers) => () => initializers[Object.keys(initializers)[0]]();
+const __esm = (initializers) => () => initializers[Object.keys(initializers)[0]]();
 
-const initOffline = lazy({
+const initOffline = __esm({
   offline() {
     console.log('OFFLINE_PAYLOAD');
   },
